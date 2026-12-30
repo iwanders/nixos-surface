@@ -1,0 +1,15 @@
+services:
+  nix:
+    build: .
+    user: "1000:1000"
+    volumes:
+      - nixstore:/nix
+      - ../:/repo/
+
+volumes:
+  nixstore:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /workspace/ivor/nix
