@@ -152,8 +152,8 @@ Todo:
   - [x] Fix fontconfig warnings.
   - [x] Reinstate eog plugin.
   - Gnome extensions:
-    - [ ] enhanced OSK extension wasn't an easy fix... do we still need it?
     - [x] Apparently my window list bottom bar was an extension, installed `gnomeExtensions.window-list` now.
+    - [ ] enhanced OSK extension wasn't an easy fix... do we still need it? Tried `gnomeExtensions.keyboard-toggle`, enabling on screen keyboard still has it overlapping with the window list bar, and it doesn't load on gnome 51 because that version isn't in the metadata.
     
 
 Notes:

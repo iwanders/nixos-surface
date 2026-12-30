@@ -104,7 +104,8 @@
       gvfs # for mounting ios devices.
 
       # Gnome extensions
-      gnomeExtensions.window-list
+      gnomeExtensions.window-list # window list at the bottom
+      gnomeExtensions.keyboard-toggle # toggle the on screen keyboard.
     ]) ++ (with pkgs; [
       vlc
       mplayer
