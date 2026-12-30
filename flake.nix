@@ -1,7 +1,12 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/release-26.11";
-    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+    #nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware/master";
+      # Forces nixos-hardware to use your specific nixpkgs version
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, nixos-hardware }: rec {
@@ -29,10 +34,7 @@
         # nix develop /nix/store/v9vnzqrpfx4qpn4zygcyg1bbw9b54m92-source#nixosConfigurations.papyrus.pkgs.iptsd
         # And this one here adds 'current' that has all the os specific overrides.
         {
-          nix.registry.current.to = {
-            type = "path";
-            path = "/run/booted-system/flake/";
-          };
+          nix.registry.current.flake = self;
         }
       ];
     };

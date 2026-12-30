@@ -144,11 +144,18 @@ From [here](https://www.reddit.com/r/gnome/comments/8m2kf9/enable_url_bar_in_gno
   - [ ] Hotspot / local wifi where devices can see each other (not like iOS hotspot) to transfer files.
 
 
-- 26.11 update
+# 26.11 update notes
+
+Todo: 
   - [x] It boots!
-  - [ ] Fix mpv.
-  - [ ] Fix fontconfig warnings.
+  - [x] Fix mpv
+  - [x] Fix fontconfig warnings.
   - [ ] Reinstate eog plugin.
+
+Notes:
+  Packages from the profile also need to be updated, update them with `nix profile upgrade --all`, that ensures libraries & drivers match. This resolved both graphics missing and fontconfig warnings.y
+
+
 
 # Contribution / PR tracking
 
