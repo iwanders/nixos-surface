@@ -11,11 +11,11 @@
 
     # Ensure gdm has access to the module by adding it to the XDG_DATA_DIRS path.
     # This string addition is pretty terrible, but it's necessary to avoid incorrect concatenation.
-    services.xserver.displayManager.job.environment.XDG_DATA_DIRS =
+    services.displayManager.generic.environment.XDG_DATA_DIRS =
       ":${pkgs.gnome-osk}/share:";
 
     # This does set the property, also for gdm at boot.
-    services.xserver.desktopManager.gnome = {
+    services.desktopManager.gnome = {
       extraGSettingsOverrides = ''
         [org.gnome.shell]
         enabled-extensions=[ '${pkgs.gnome-osk.uuid}' ]
