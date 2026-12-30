@@ -37,6 +37,7 @@ nix copy --to "ssh://ivor@papyrus" ./result
 ```
 nixos-rebuild switch --flake .#papyrus
 ```
+(Maybe not do that over SSH, it may restart `NetworkManager.service` and drops your connection...)
 
 ### Format this repo
 ```
@@ -141,6 +142,13 @@ From [here](https://www.reddit.com/r/gnome/comments/8m2kf9/enable_url_bar_in_gno
   - [x] mpv volume persistance [this](https://github.com/mpv-player/mpv/issues/1913#issuecomment-1127102576); Cloned [this repo](https://github.com/d87/mpv-persist-properties) into `~/.config/mpv/scripts/`, followed by `ln -s persist-properties.lua  main.lua`.
   - [x] Does 'declutter' exist to hide the cursor? [This one](https://github.com/elcste/hide-cursor.git), clone into `~/.local/share/gnome-shell/extensions` with name `hide-cursor@elcste.com`, be sure to check out `v.1.3.0` for gnome 45.
   - [ ] Hotspot / local wifi where devices can see each other (not like iOS hotspot) to transfer files.
+
+
+- 26.11 update
+  - [x] It boots!
+  - [ ] Fix mpv.
+  - [ ] Fix fontconfig warnings.
+  - [ ] Reinstate eog plugin.
 
 # Contribution / PR tracking
 
