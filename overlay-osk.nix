@@ -1,6 +1,7 @@
 final: prev: {
 
   # https://github.com/cass00/enhanced-osk-gnome-ext
+  # But we need https://github.com/cass00/enhanced-osk-gnome-ext/pull/18 for gnome 51?
   # # /usr/share/gnome-shell/extensions/<extension directory>/schemas
   # /usr/share/gnome-shell/extensions/uuid
   # Uid is 
@@ -8,8 +9,8 @@ final: prev: {
     src = prev.fetchFromGitHub {
       owner = "iwanders";
       repo = "gnome-enhanced-osk-extension";
-      rev = "cf2317035b31a4c7d746c0b2ef58a4c6ba2e85d8";
-      hash = "sha256-suFJkw+5o0Xxx+M9X+gLg/BvYB9UkVUi5KOtReq/AMM=";
+      rev = "5554895b0eb153922ad6672cb39c6125c1a258a3";
+      hash = "sha256-tIXs2nPRgdH6vqu6XSE905C2pVXYbtTpNyd2AtbYekc=";
     };
     uuid = "iwanders-gnome-enhanced-osk-extension";
   in prev.stdenv.mkDerivation {

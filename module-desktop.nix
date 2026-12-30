@@ -6,7 +6,7 @@
   # Currently installed through the gnome extension system.
 
   imports = [
-    ./gnome-osk.nix
+    #./gnome-osk.nix
   ];
 
   options = { };
@@ -48,7 +48,7 @@
       {
         #lockAll = false;
         settings."org/gnome/shell" = {
-          enabled-extensions = [ "iwanders-gnome-enhanced-osk-extension" ];
+          #enabled-extensions = [ "iwanders-gnome-enhanced-osk-extension" ];
         };
       }
 
@@ -102,6 +102,9 @@
       gnome-disk-utility
       nautilus
       gvfs # for mounting ios devices.
+
+      # Gnome extensions
+      gnomeExtensions.window-list
     ]) ++ (with pkgs; [
       vlc
       mplayer

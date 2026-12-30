@@ -11,7 +11,7 @@
   nixpkgs.overlays =
     [
       (import ./overlay-iptsd.nix)
-      (import ./overlay-osk.nix)
+      #(import ./overlay-osk.nix)
       (import ./overlay-eog-plugins.nix)
     ];
 

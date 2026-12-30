@@ -151,6 +151,10 @@ Todo:
   - [x] Fix mpv
   - [x] Fix fontconfig warnings.
   - [x] Reinstate eog plugin.
+  - Gnome extensions:
+    - [ ] enhanced OSK extension wasn't an easy fix... do we still need it?
+    - [x] Apparently my window list bottom bar was an extension, installed `gnomeExtensions.window-list` now.
+    
 
 Notes:
   Packages from the profile also need to be updated, update them with `nix profile upgrade --all`, that ensures libraries & drivers match. This resolved both graphics missing and fontconfig warnings.y
