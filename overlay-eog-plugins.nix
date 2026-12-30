@@ -13,20 +13,20 @@ final: prev: {
     src = prev.fetchFromGitHub {
       owner = "GNOME";
       repo = "eog-plugins";
-      rev = "b1b0f9cf18bb09e1bea9aa4cfe39251ed3a9b848"; # 44.1
-      hash = "sha256-V+e0Bo7HwauJAkRqVMV1fJsI0F+qTnTrUpnURh4HQho=";
+      rev = "fbd43a175c4d67c8d8fd11c6f81608cb409b612e"; # head as of 2026-12-30
+      hash = "sha256-YgwaxQwks1PrPAd+iSEUf4WomCU8YDouUGYj9klR/4Q=";
     };
 
     nativeBuildInputs = with prev; [
-      gnome.eog
+      eog
       python3
       glib
       gtk3 
       meson
       ninja
       pkg-config
-      gnome.libchamplain
-      libgdata
+      libchamplain_libsoup3
+      #libgdata # as been removed due to being archived upstream. Hope it's no longer a dep...
       libpeas
       libhandy
       libexif
@@ -38,7 +38,7 @@ final: prev: {
     mesonFlags = [];
 
     postInstall = ''
-      makeWrapper ${prev.gnome.eog}/bin/eog $out/bin/eog \
+      makeWrapper ${prev.eog}/bin/eog $out/bin/eog \
         --prefix XDG_DATA_DIRS : $out/lib \
         --prefix PYTHONPATH :  ${prev.python3.pkgs.makePythonPath [ prev.python3Packages.pygobject3 ]} 
     '';
@@ -47,7 +47,7 @@ final: prev: {
   # Very ugly injection of the plugins into eog... this results in two eogs existing, the first to
   # build the plugins, the second one to use them... but that's light and this is easy and still results
   # in desktop integration and the like.
-  eog-with-plugins = prev.gnome.eog.overrideAttrs(old: {
+  eog-with-plugins = prev.eog.overrideAttrs(old: {
     postInstall = old.postInstall + ''
         wrapProgram $out/bin/eog \
           --prefix XDG_DATA_DIRS : ${final.gnome-eog-plugins}/lib \

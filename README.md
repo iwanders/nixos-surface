@@ -150,7 +150,7 @@ Todo:
   - [x] It boots!
   - [x] Fix mpv
   - [x] Fix fontconfig warnings.
-  - [ ] Reinstate eog plugin.
+  - [x] Reinstate eog plugin.
 
 Notes:
   Packages from the profile also need to be updated, update them with `nix profile upgrade --all`, that ensures libraries & drivers match. This resolved both graphics missing and fontconfig warnings.y

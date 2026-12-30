@@ -12,7 +12,7 @@
     [
       (import ./overlay-iptsd.nix)
       (import ./overlay-osk.nix)
-      #(import ./overlay-eog-plugins.nix)
+      (import ./overlay-eog-plugins.nix)
     ];
 
   imports = [ ./module-desktop.nix ./hardware-configuration.nix ];
