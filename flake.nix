@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/release-23.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/release-26.11";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
   };
 

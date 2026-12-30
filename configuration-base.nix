@@ -39,15 +39,15 @@
     "8250_dw"
   ];
 
-  boot.initrd.systemd.enable = true;
+  #boot.initrd.systemd.enable = true;
   #boot.initrd.systemd.additionalUpstreamUnits = [ "initram-shutdown.target" ];
 
   # Pick only one of the below networking options.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
   # networking.networkmanager.enable = true;  # Easiest to use and most distros use this by default.
 
-  microsoft-surface.surface-control.enable = true;
-  microsoft-surface.kernelVersion = "surface-devel";
+  #hardware.microsoft-surface.surface-control.enable = true;
+  hardware.microsoft-surface.kernelVersion = "stable";
 
   # Disable the problematic suspend kernel module, it makes waking up
   # impossible after closing the cover.

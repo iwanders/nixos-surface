@@ -16,7 +16,7 @@
     # Surface related stuff.
     services.iptsd.enable = true;
 
-    sound.enable = true;
+    #sound.enable = true;
 
     hardware.pulseaudio.enable = false;
     # https://discourse.nixos.org/t/bluetooth-a2dp-sink-not-showing-up-in-pulseaudio-on-nixos/32447/3
@@ -69,7 +69,7 @@
     # well, that (utilities false) still pulls in orca, with speech synthesis, for many megabytes.
     # https://github.com/NixOS/nixpkgs/blob/4ecab3273592f27479a583fb6d975d4aba3486fe/nixos/modules/services/x11/desktop-managers/gnome.nix#L459
     # https://discourse.nixos.org/t/howto-disable-most-gnome-default-applications-and-what-they-are/13505
-    environment.gnome.excludePackages = (with pkgs.gnome; [
+    environment.gnome.excludePackages = (with pkgs; [
       baobab # disk usage analyzer
       epiphany # web browser
       gedit # text editor
@@ -93,7 +93,7 @@
     ]) ++ (with pkgs; [ orca ]);
 
     # We also lose nautilus now though, so we add back stuff we actually care about...
-    environment.systemPackages = (with pkgs.gnome; [
+    environment.systemPackages = (with pkgs ; [
       #eog # image viewer
       evince # document viewer
       file-roller # archive manager
@@ -114,7 +114,7 @@
       # For mounting ios devices:
       libimobiledevice
       ifuse # optional, to mount using 'ifuse'
-      eog-with-plugins # Eye of gnome with plugins.
+     # eog-with-plugins # Eye of gnome with plugins.
 
       # for thumbnailing heic files. https://github.com/NixOS/nixpkgs/issues/164021#issuecomment-2120161608
       libheif 
